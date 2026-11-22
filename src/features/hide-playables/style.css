@@ -5,5 +5,7 @@ html[kyt-hide-playables] :is(
   ytd-rich-item-renderer:has(mini-game-card-view-model),
   grid-shelf-view-model:has(mini-game-card-view-model),
   :is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer):has(a[href$="/playables"]),
-  .kyt-nav-item:has(a[href$="/playables"])
+  /* own link only: an open Explore dropdown also contains the Playables link */
+  .kyt-nav-item:has(> a[href$="/playables"], > .kyt-nav-row > a[href$="/playables"]),
+  .kyt-nav-list > a[href$="/playables"]
 ):not(ytd-browse[page-subtype="playables"] *) { display: none !important; }
