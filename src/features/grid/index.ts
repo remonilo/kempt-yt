@@ -4,7 +4,7 @@ import { S } from '../../core/selectors.ts';
 
 // CSS only, except Home's Shorts shelf: it draws just YouTube's own count of items, so page.ts raises that count.
 export const grid: Feature = {
-  id: 'grid', label: 'Grid size', hint: 'Home, Subscriptions and channels', group: 'feeds', icon: 'grid', defaultOn: false,
+  id: 'grid', label: 'Grid size', hint: 'Home, Subscriptions, channels and search', group: 'feeds', icon: 'grid', defaultOn: false,
   routes: ['home'],
   options: {
     videos: { type: 'number', label: 'Videos per row', default: 4, min: 2, max: 8, cssVar: '--kyt-grid-videos' },

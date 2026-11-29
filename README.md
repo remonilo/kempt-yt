@@ -66,7 +66,7 @@ Free and open source, for Firefox and Chrome.
 - One accent color and one icon set across chips, tabs, the progress bar, Subscribe, buttons and menus
   - an optional accented logo and progress bar styles
 - Font choice, bundled in the extension: Plus Jakarta Sans by default, or Inter, Geist, Figtree or your system font
-- Grid size for Home, Subscriptions and channels, and search results as a grid or a list, with a custom date range
+- Grid size for Home, Subscriptions, channels and search, and search results as a grid or a list, with a custom date range
 - Shorts links open in the normal player, with a seek bar
 - Shorts hidden by default, plus 22 more switches in the Hide tab
 - Smaller fixes: outlined search bar, Watch later button, comment sort as chips, comment search, Watch later and Share in the notifications panel

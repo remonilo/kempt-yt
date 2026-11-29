@@ -3,7 +3,7 @@ title: Grid size
 description: Choose how many videos and Shorts fill each row.
 ---
 
-YouTube picks how many videos fit in a row from your window width. Grid size lets you set the count yourself, on Home, Subscriptions and channel tabs (Videos, Live, Shorts). Search and History are lists, so they stay as they are.
+YouTube picks how many videos fit in a row from your window width. Grid size lets you set the count yourself, on Home, Subscriptions, channel tabs (Videos, Live, Shorts) and search results in Grid layout. History is a list, so it stays as it is.
 
 ## Settings
 
