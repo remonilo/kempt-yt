@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.2.0](https://github.com/remonilo/kempt-yt/compare/v1.1.0...v1.2.0) (2026-12-05)
+
+
+### Features
+
+* **grid:** search results follow Grid size ([8f15670](https://github.com/remonilo/kempt-yt/commit/8f156708c428ef1994cf16189d5f564392f9d8c2))
+
+
+### Bug Fixes
+
+* **hide-playables:** keep Explore in the sidebar when expanded ([72c6edd](https://github.com/remonilo/kempt-yt/commit/72c6edddc4bd72e41590e9bfb61a8f5093a9dd3f))
+* treat /live/&lt;id&gt; as a watch page ([d69ff89](https://github.com/remonilo/kempt-yt/commit/d69ff89b8d24957c050e150c8aa7fc4ac4643f2c))
+
 ## [1.1.0](https://github.com/remonilo/kempt-yt/compare/v1.0.0...v1.1.0) (2026-11-17)
 
 
