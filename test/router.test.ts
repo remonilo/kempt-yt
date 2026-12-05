@@ -12,6 +12,7 @@ test('routeOf', () => {
     ['/channel/UC123', 'channel'],
     ['/@LofiGirl/live', 'watch'],
     ['/channel/UC123/live', 'watch'],
+    ['/live/MubuQBY--gY', 'watch'],
     ['/@LofiGirl/videos', 'channel'],
     ['/feed/history', 'history'],
     ['/feed/library', 'other'],

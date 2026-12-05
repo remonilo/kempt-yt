@@ -2,8 +2,8 @@ export type Route = 'home' | 'watch' | 'shorts' | 'subscriptions' | 'history' | 
 
 export function routeOf(path: string): Route {
   if (path === '/') return 'home';
-  // /@name/live plays the channel's current stream in the watch page.
-  if (path === '/watch' || /^\/(@|channel\/|c\/|user\/)[^/]+\/live$/.test(path)) return 'watch';
+  // /live/<id> and /@name/live play a stream in the watch page.
+  if (path === '/watch' || path.startsWith('/live/') || /^\/(@|channel\/|c\/|user\/)[^/]+\/live$/.test(path)) return 'watch';
   if (path.startsWith('/shorts/')) return 'shorts'; // the Shorts player (only reachable with `shorts` off)
   if (path === '/feed/subscriptions') return 'subscriptions';
   if (path === '/feed/history') return 'history';

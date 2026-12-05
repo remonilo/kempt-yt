@@ -31,7 +31,8 @@ export const watchLaterBtn: Feature = {
     };
 
     const load = async () => {
-      const id = (videoId = new URLSearchParams(location.search).get('v') ?? '');
+      const id = new URLSearchParams(location.search).get('v') ?? location.pathname.match(/^\/live\/([\w-]{11})/)?.[1] ?? '';
+      videoId = id;
       saved = false;
       render();
       btn.style.display = id ? '' : 'none'; // /@name/live before YouTube adds ?v=
