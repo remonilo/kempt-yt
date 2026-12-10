@@ -239,6 +239,11 @@ html[kyt-search-filters][kyt-search-filters-layout="grid"] ytd-search ytd-sectio
       min-width: 0;
       overflow: visible;
     }
+    /* A post shelf (Latest posts from <channel>) fixes these to one row of 210px, so its second row overlapped the
+       results below. */
+    &, & #scroll-outer-container, & #scroll-container, & #items {
+      height: auto;
+    }
     & #items {
       width: 100%;
       white-space: normal;
@@ -247,6 +252,13 @@ html[kyt-search-filters][kyt-search-filters-layout="grid"] ytd-search ytd-sectio
     & :is(#left-arrow, #right-arrow) {
       display: none;
     }
+  }
+  /* Post cards are 436px wide in the carousel: fit them to the grid column instead. */
+  & yt-horizontal-list-renderer #items > ytd-post-renderer {
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    margin: 0 0 16px;
   }
   /* Its cards (ytd-grid-video-renderer) get the result card layout: title, then a small avatar beside the channel,
      then views and age. */
