@@ -106,3 +106,9 @@ html[kyt-channel-tabs] ytd-channel-sub-menu-renderer {
     font: 500 14px/32px Roboto, Arial, sans-serif;
   }
 }
+
+/* Posts tab: YouTube keeps an empty comments header (24px margins above and below) where other tabs have their
+   sort chips, which left 72px between the tab row and the first post. */
+html[kyt-channel-tabs] ytd-backstage-items ytd-item-section-renderer > #header > ytd-comments-header-renderer {
+  margin: 0;
+}
