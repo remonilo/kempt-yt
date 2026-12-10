@@ -112,3 +112,11 @@ html[kyt-channel-tabs] ytd-channel-sub-menu-renderer {
 html[kyt-channel-tabs] ytd-backstage-items ytd-item-section-renderer > #header > ytd-comments-header-renderer {
   margin: 0;
 }
+
+/* Channel shelves: the carousel clips at the card edges, cutting off the hover box that YouTube draws 8px outside
+   each card. It scrolls by transform, so clip with a margin works like hidden. */
+html[kyt-channel-tabs] ytd-browse[page-subtype="channels"] yt-horizontal-list-renderer #scroll-container {
+  overflow: clip;
+  overflow-clip-margin: 8px;
+  min-width: 0; /* hidden gave this flex item a 0 minimum; clip doesn't */
+}
