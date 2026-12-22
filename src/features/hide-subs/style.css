@@ -3,6 +3,7 @@ html[kyt-hide-subs] :is(
   :is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer)[kyt-icon^="TAB_SUBSCRIPTIONS"],
   ytd-guide-section-renderer:has(> #items > ytd-guide-subscriptions-section-renderer),
   ytd-guide-subscriptions-section-renderer,
+  ytd-guide-collapsible-section-entry-renderer:has(#header-entry[kyt-icon^="TAB_SUBSCRIPTIONS"]),
   .kyt-nav-item[data-icon^="TAB_SUBSCRIPTIONS"],
   ytd-browse[page-subtype="subscriptions"] ytd-two-column-browse-results-renderer
 ):not(html[kyt-subs-home] ytd-browse *) { display: none !important; }

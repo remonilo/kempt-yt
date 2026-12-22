@@ -39,6 +39,7 @@ Short comments in the source point here. Each entry is a constraint YouTube impo
 - The selected background goes on `ytd-guide-entry-renderer[active]` itself (YouTube's squircle), not on the inner `tp-yt-paper-item`.
 - `ytd-guide-renderer` doesn't exist on watch pages, or when the sidebar starts collapsed (under about 1312px), until the drawer opens. `guide()` then falls back to one guide request per page load.
 - Signed-in guide data links only to `/feed/playlists`, so the Playlists dropdown fetches the list on first open. The guide data has no Settings, Help or Send feedback entries.
+- Since December 2026 the guide is one `guideSectionRenderer`. Header entries (You, Subscriptions, More) split it, and More mixes the Explore links with the `YOUTUBE_*` ones. There is no Explore title any more, so Kempt draws its own. `split()` in `sidebar/nav.ts` cuts it back into the older sections; both shapes are supported.
 - Entries behind YouTube's "Show more" (Memberships, for example) have no drawn icon. `ytIcon` waits up to about 5 s for the hidden `yt-icon` to render.
 - Masking flattens multicolour brand icons (Premium, Music, Kids). Kempt detects a fill other than `currentColor` and draws those as `<img>`.
 - `grid-template-rows: 0fr` to `1fr` on an empty list animates to the wrong height. Fill the list before opening it.
@@ -63,7 +64,7 @@ Short comments in the source point here. Each entry is a constraint YouTube impo
 - The description carries an inline `min-width` (about 381px) that Kempt overrides. On streams, `#teaser-carousel` and `#comment-teaser` are hidden while Watch tabs is on.
 - Theater toggles often leave `#primary`'s width unchanged, so a `ResizeObserver` won't fire. Re-align after the `theater` attribute changes, inside `requestAnimationFrame`.
 - Theater with live chat: `updateChatLocation` moves `#chat-container` into `#columns` and sets `[fixed-panels]` (chat `position: fixed` under the masthead, `#columns` padded by the sidebar width). Logged-out live chat to test with: `/@LofiGirl/live`.
-- Ask (AI) is a flexible item of the action row. The row drops flexible items from the end into the ⋯ menu as it narrows, so `front` moves it first (dropped last), `off` removes it from the row and the menu, and `restore` puts YouTube's data back. Reassigning `data` re-stamps the row. Ask's item has `panelIdentifier: 'PAyouchat'` or the `SPARK` icon.
+- Ask (AI) is a flexible item of the action row. The row drops flexible items from the end into the ⋯ menu as it narrows, so `front` moves it first (dropped last), `off` removes it from the row and the menu, and `restore` puts YouTube's data back. Reassigning `data` re-stamps the row. Ask's item has `panelIdentifier: 'PAyouchat'` or the `SPARK` icon. Since December 2026 the button's icon is `YTICON_FILL_SPARK_S24`; `iconName` in `src/page/core.ts` stamps both as `SPARK`.
 - HTML lowercases attribute names: observe `kyt-watch-tabs-aias`, not `-aiAs`.
 - Live chat's close button sits inside its same-origin iframe, out of reach of CSS. The iframe reloads with each stream, so the handler re-runs on every `load` (which does not bubble: use capture).
 - Signed in, YouTube keeps a 6px right margin after the Share and Save icons, so Kempt's `margin: 0` needs `!important`.

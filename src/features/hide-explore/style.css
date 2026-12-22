@@ -1,6 +1,8 @@
 /* YouTube's guide: the Explore section is the one holding these entries (titles are localized).
-   YouTube's Music/Premium links in "More from YouTube" are YOUTUBE_*, so the prefixes miss them. */
+   YouTube's Music/Premium links in "More from YouTube" are YOUTUBE_*, so the prefixes miss them.
+   Since 2026-12 the whole guide is one section and these entries sit under a More header: hide them one by one. */
 html[kyt-hide-explore] :is(
-  ytd-guide-section-renderer:has(:is([kyt-icon^="NEWS"], [kyt-icon^="TROPHY"], [kyt-icon^="GAMING_LOGO"], [kyt-icon^="STAR_SHOOTING"], [kyt-icon^="MUSIC"])),
+  ytd-guide-section-renderer:not(:has([kyt-icon^="TAB_HOME"])):has(:is([kyt-icon^="NEWS"], [kyt-icon^="TROPHY"], [kyt-icon^="GAMING_LOGO"], [kyt-icon^="STAR_SHOOTING"], [kyt-icon^="MUSIC"])),
+  ytd-guide-collapsible-section-entry-renderer:has(#header-entry[kyt-icon="MORE_HORIZ"]) ytd-guide-entry-renderer:not(#header-entry, [kyt-icon^="YOUTUBE_"]),
   .kyt-nav-item[data-icon="EXPLORE"]
 ) { display: none !important; }

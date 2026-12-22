@@ -52,8 +52,30 @@ const rank = (e: Entry) => {
 };
 const rows = (...r: (Row | false | null | undefined)[]) => r.filter((x): x is Row => !!x);
 
-/** `collections`: the Collections row under Subscriptions (signed in, subs-tabs on), else null. */
-export function buildNav(sections: Section[], collections: Entry | null = null): Nav {
+// 2026-12: YouTube sends one section, split only by header entries (You, Subscriptions, More), and More mixes the
+// Explore links with the YOUTUBE_* ones. Cut it back into the older shape, where each was its own section.
+function split(sections: Section[], exploreTitle: string): Section[] {
+  return sections.flatMap((s) => {
+    const parts: Section[] = [{ ...s, entries: [] }];
+    for (const e of s.entries) {
+      if (e.header) parts.push({ type: is(e, 'TAB_SUBSCRIPTIONS') ? 'guideSubscriptionsSectionRenderer' : 'guideSectionRenderer', title: '', entries: [] });
+      parts.at(-1)!.entries.push(e);
+    }
+    return parts.flatMap((p) => {
+      const [head, ...links] = p.entries;
+      if (!head?.header || !is(head, 'MORE_HORIZ')) return p.entries.length ? [p] : [];
+      return [
+        { ...p, title: exploreTitle, entries: links.filter((e) => !is(e, 'YOUTUBE_')) },
+        { ...p, entries: links.filter((e) => is(e, 'YOUTUBE_')) },
+      ].filter((x) => x.entries.length);
+    });
+  });
+}
+
+/** `collections`: the Collections row under Subscriptions (signed in, subs-tabs on), else null.
+ *  `exploreTitle` names the Explore row when YouTube's data has no Explore section. */
+export function buildNav(data: Section[], collections: Entry | null = null, exploreTitle = 'Explore'): Nav {
+  const sections = split(data, exploreTitle);
   const moreAt = sections.findIndex((s) => s.entries.some((e) => is(e, 'YOUTUBE_')));
   const top = moreAt < 0 ? sections : sections.slice(0, moreAt);
   const tail = moreAt < 0 ? [] : sections.slice(moreAt);

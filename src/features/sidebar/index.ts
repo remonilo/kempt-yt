@@ -18,6 +18,11 @@ const FIGMA: Record<string, string> = {
   KYT_COLLECTIONS: 'collections', CLAPPERBOARD: 'movies', SPONSORSHIP_STAR: 'memberships',
   MY_VIDEOS: 'your-videos', PODCAST: 'podcasts', PODCASTS: 'podcasts', BAG: 'shopping', HELP: 'help', FEEDBACK: 'feedback',
 };
+// YouTube's own words for its Explore section, which its guide data lost in 2026-12.
+const EXPLORE_WORDS = {
+  en: 'Explore', es: 'Explorar', pt: 'Explorar', de: 'Entdecken', fr: 'Explorer', ru: 'Навигация',
+  ja: '探索', ko: '탐색', hi: 'एक्सप्लोर करें', id: 'Eksplorasi', tr: 'Keşfet',
+};
 /** No filled variant: Figma's download, report, clip and every Hugeicon. */
 const NO_SELECTED = new Set(['download', 'report', 'clip', 'movies', 'memberships', 'your-videos', 'podcasts', 'shopping', 'help', 'feedback']);
 
@@ -201,7 +206,7 @@ export const sidebar: Feature = {
         const cols = document.documentElement.hasAttribute('kyt-subs-tabs')
           ? { title: local(COL_WORDS).collections, url: COLLECTIONS_URL, icon: 'KYT_COLLECTIONS' }
           : null;
-        render(buildNav(sections, cols));
+        render(buildNav(sections, cols, local(EXPLORE_WORDS)));
       }
       setActive();
     }

@@ -64,3 +64,21 @@ test('no "More" section: everything stays in the groups', () => {
   assert.deepEqual(titles(nav), [['Home']]);
   assert.deepEqual(nav.more, []);
 });
+
+test('one section split by headers (2026-12 guide)', () => {
+  const moreEntries = [e('More', 'MORE_HORIZ', { header: true }), e('Premium', 'YOUTUBE_ROUND'), e('Movies', 'CLAPPERBOARD_CAIRO'), e('Music', 'MUSIC_CAIRO')];
+  const home = [e('Home', 'TAB_HOME_CAIRO'), e('Shorts', 'TAB_SHORTS_CAIRO')];
+  const signedIn = buildNav([{ type: 'guideSectionRenderer', title: '', entries: [
+    ...home,
+    e('You', 'ACCOUNT_CIRCLE_CAIRO', { header: true }), e('Playlists', 'PLAYLISTS_CAIRO'), e('History', 'WATCH_HISTORY_CAIRO'),
+    e('Subscriptions', 'TAB_SUBSCRIPTIONS_CAIRO', { header: true }), e('chan1', undefined, { thumb: 'a.jpg' }),
+    ...moreEntries,
+  ] }], e('Collections', 'KYT_COLLECTIONS'), 'Entdecken');
+  assert.deepEqual(titles(signedIn), [['Home', 'Shorts', 'Entdecken'], ['You', 'History', 'Playlists'], ['Subscriptions', 'Collections']]);
+  assert.deepEqual((signedIn.groups[0][2].children as Entry[]).map((x) => x.title), ['Movies', 'Music']);
+  assert.deepEqual((signedIn.groups[2][0].children as Entry[]).map((x) => x.title), ['chan1']);
+  assert.deepEqual(signedIn.more.map((g) => g.map((x) => x.title)), [['Premium']]);
+
+  const signedOut = buildNav([{ type: 'guideSectionRenderer', title: '', entries: [...home, e('Subscriptions', 'TAB_SUBSCRIPTIONS_CAIRO'), ...moreEntries] }]);
+  assert.deepEqual(titles(signedOut), [['Home', 'Shorts', 'Explore'], ['Subscriptions']]);
+});
