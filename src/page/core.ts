@@ -2,6 +2,11 @@ import { cfg, endpoints, sleep, walk } from './youtube.ts';
 
 // Icon types (SHARE, PLAYLIST_ADD) are the same in every UI language.
 function iconName(el: any): string | undefined {
+  // 2026-12: Ask's SPARK became YTICON_FILL_SPARK_S24. One name for both.
+  return rawIconName(el)?.replace(/^YTICON_(?:FILL|OUTLINE)_SPARK_S\d+$/, 'SPARK');
+}
+
+function rawIconName(el: any): string | undefined {
   const raw = el.rawProps?.data; // yt-*-view-model components
   const d = typeof raw === 'function' ? raw() : el.data; // Polymer ytd-* elements
   return d?.iconName ?? d?.icon?.iconType ?? d?.buttonViewModel?.iconName ?? d?.defaultButtonViewModel?.buttonViewModel?.iconName
