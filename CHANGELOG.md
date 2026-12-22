@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.2.1](https://github.com/remonilo/kempt-yt/compare/v1.2.0...v1.2.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **channel-tabs:** no empty gap above posts ([05f81b2](https://github.com/remonilo/kempt-yt/commit/05f81b2096c802efaa79b08ade05c5be69f6c593))
+* **channel-tabs:** no gap above posts, uncut shelf hover ([b9bf457](https://github.com/remonilo/kempt-yt/commit/b9bf4570fc35a3704252585f403179765c240c77))
+* **search-filters:** post shelf overlapped the results grid ([6281e8b](https://github.com/remonilo/kempt-yt/commit/6281e8bd7c89d1f9f4442a85719cd520abae951f))
+* **sidebar:** support YouTube's single-section guide ([ebd826f](https://github.com/remonilo/kempt-yt/commit/ebd826fd7c1b86eb02b6c6c224e989995108e2da))
+* **watch-tabs:** Ask AI tab and button missing ([fecff6c](https://github.com/remonilo/kempt-yt/commit/fecff6ccc32e50c784bb3898070fabb89a596701))
+
 ## [1.2.0](https://github.com/remonilo/kempt-yt/compare/v1.1.0...v1.2.0) (2026-12-05)
 
 
