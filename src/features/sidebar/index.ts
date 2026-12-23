@@ -157,6 +157,17 @@ export const sidebar: Feature = {
     nav.addEventListener('click', onClick, { signal });
     mini.addEventListener('click', onClick, { signal });
 
+    /** The hover light (style.css) follows the pointer, like YouTube's. */
+    function moveLight(ev: PointerEvent) {
+      const row = (ev.target as Element).closest<HTMLElement>('.kyt-nav-link, .kyt-nav-arrow, .kyt-mini-link');
+      if (!row) return;
+      const r = row.getBoundingClientRect();
+      row.style.setProperty('--kyt-light-x', `${ev.clientX - r.left}px`);
+      row.style.setProperty('--kyt-light-y', `${ev.clientY - r.top}px`);
+    }
+    nav.addEventListener('pointermove', moveLight, { signal });
+    mini.addEventListener('pointermove', moveLight, { signal });
+
     // YouTube's own #footer is hidden.
     function setFooter(footer: Element) {
       footLinks.replaceChildren(...[...footer.querySelectorAll(':scope > [id^="guide-links"]')].map((line) =>
@@ -184,11 +195,16 @@ export const sidebar: Feature = {
       mini.replaceChildren(...n.groups.map((g) => el('div', 'kyt-mini-group', ...g.map(miniItem))));
     }
 
+    let lastUrl = location.href;
     function setActive() {
+      // YouTube's pulse on a newly picked row. Not a CSS animation: that would replay each time a sidebar is shown.
+      const pulse = location.href !== lastUrl && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      lastUrl = location.href;
       for (const a of [...nav.querySelectorAll<HTMLElement>('[data-url]'), ...mini.querySelectorAll<HTMLElement>('[data-url]')]) {
         const on = isHere(a.dataset.url!, location);
         if (on === (a.ariaCurrent === 'page')) continue;
         a.ariaCurrent = on ? 'page' : null;
+        if (on && pulse && !a.matches('.kyt-nav-child')) a.animate({ scale: [1, 1.03, 1] }, { duration: 400, easing: 'ease-in-out' });
         const ico = a.querySelector<HTMLElement>('.kyt-icon[data-name]');
         const name = ico?.dataset.name;
         if (ico && name && !NO_SELECTED.has(name)) setIcon(ico, on ? `${name}-selected` : name);

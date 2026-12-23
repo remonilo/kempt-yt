@@ -21,13 +21,23 @@ html[kyt-sidebar-hide-courses] .kyt-nav-item[data-icon^='COURSE'] {
 
 .kyt-nav-main { padding: 0 12px; }
 .kyt-nav-group { padding: 12px 0; }
-.kyt-nav-group + .kyt-nav-group::before {
+:is(.kyt-nav-group + .kyt-nav-group, .kyt-mini-group + .kyt-mini-group)::before {
   content: '';
   display: block;
   height: 1px;
   margin-bottom: 12px;
   background: var(--kyt-divider);
 }
+/* Collapse and expand: YouTube's drawer sets --ytd-guide-collapse-* while it wipes to the 72px rail, and our rows
+   follow them as its own rows do. Unset (the overlay drawer), the fallbacks leave everything still. */
+.kyt-nav-main .kyt-nav-group::before {
+  max-width: var(--ytd-guide-collapse-entry-max-width, 100%);
+  transition: max-width var(--ytd-guide-collapse-entry-transition, 0s);
+}
+:is(.kyt-nav-title, .kyt-nav-divider, .kyt-nav-arrow, .kyt-nav-list, .kyt-foot) {
+  opacity: var(--ytd-guide-collapse-label-opacity, 1);
+}
+:is(.kyt-nav-title, .kyt-nav-divider, .kyt-foot) { transition: opacity var(--ytd-guide-collapse-label-transition, 0s); }
 
 .kyt-nav-row {
   display: flex;
@@ -42,14 +52,47 @@ html[kyt-sidebar-hide-courses] .kyt-nav-item[data-icon^='COURSE'] {
   background: none;
   color: var(--kyt-fg);
   cursor: pointer;
+  position: relative; /* the hover light and the .kyt-nav-new badge */
+  isolation: isolate; /* keeps the light above the row's background and under its text */
+  overflow: hidden;
+  transition: background-color 400ms cubic-bezier(0.25, 1, 0.8, 1);
 }
 :is(.kyt-nav-link, .kyt-nav-arrow, .kyt-mini-link):hover { background-color: var(--kyt-hover-bg); }
+/* YouTube's hover light: a soft circle that follows the pointer (index.ts sets the position). A wide gradient
+   instead of YouTube's blur filter, moved by transform, so a mouse move repaints nothing. */
+:is(.kyt-nav-link, .kyt-nav-arrow, .kyt-mini-link)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -80px;
+  left: -80px;
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(closest-side, var(--kyt-tint), transparent);
+  opacity: 0;
+  transform: translate(var(--kyt-light-x, 0), var(--kyt-light-y, 0));
+  transition: opacity 300ms;
+  pointer-events: none;
+}
+:is(.kyt-nav-link, .kyt-nav-arrow, .kyt-mini-link):hover::before { opacity: 0.25; }
+:is(.kyt-nav-link, .kyt-nav-arrow, .kyt-mini-link):active::before { opacity: 0.4; }
+/* YouTube's hover grow, from the icon's centre. Dropdown children and the foot only grow their icon: their list clips. */
+.kyt-nav-main .kyt-nav-row { transform-origin: 24px 50%; }
+.kyt-nav-main .kyt-nav-row, :is(.kyt-nav-link, .kyt-mini-link) > :is(.kyt-icon, .kyt-nav-avatar) {
+  transition: scale 150ms cubic-bezier(0.4, 0, 0, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kyt-nav-main .kyt-nav-row:hover:not(:active, :has([aria-current='page'])) { scale: 1.03; }
+  :is(.kyt-nav-link, .kyt-mini-link):hover > :is(.kyt-icon, .kyt-nav-avatar) { scale: 1.06; }
+}
 :is(.kyt-nav-link, .kyt-mini-link)[aria-current='page'] { background-color: var(--kyt-selected-bg); }
 :is(.kyt-nav-link, .kyt-mini-link)[aria-current='page'] .kyt-icon { color: var(--kyt-accent); }
 .kyt-nav-link {
-  position: relative; /* .kyt-nav-new badge */
   flex: 1;
   min-width: 0;
+  box-sizing: border-box;
+  max-width: var(--ytd-guide-collapse-entry-max-width, 100%);
+  transition: background-color 400ms cubic-bezier(0.25, 1, 0.8, 1), max-width var(--ytd-guide-collapse-entry-transition, 0s);
   gap: 24px;
   padding: 0 12px;
   font: 400 14px / 20px Roboto, Arial, sans-serif;
@@ -78,7 +121,7 @@ html[kyt-sidebar-hide-courses] .kyt-nav-item[data-icon^='COURSE'] {
   flex: none;
   width: 1px;
   height: 24px;
-  margin: 0 4px;
+  margin: 0 4px 0 auto; /* auto: stays put while the link shrinks */
   background: var(--kyt-outline);
 }
 .kyt-nav-arrow {
@@ -86,6 +129,7 @@ html[kyt-sidebar-hide-courses] .kyt-nav-item[data-icon^='COURSE'] {
   justify-content: center;
   width: 40px;
   padding: 0;
+  transition: background-color 400ms cubic-bezier(0.25, 1, 0.8, 1), opacity var(--ytd-guide-collapse-label-transition, 0s);
 }
 .kyt-nav-link[aria-current='page'] { font-weight: 500; }
 .kyt-nav-link[aria-current='page']:hover { background-color: var(--kyt-selected-hover-bg); }
@@ -101,17 +145,18 @@ html[kyt-sidebar-hide-courses] .kyt-nav-item[data-icon^='COURSE'] {
   min-height: 0;
   overflow: hidden;
   visibility: hidden;
-  transition: visibility 0s 200ms;
+  transition: visibility 0s 200ms, opacity var(--ytd-guide-collapse-label-transition, 0s);
 }
-:is(.kyt-nav-item, .kyt-foot)[open] > .kyt-nav-children { grid-template-rows: 1fr; }
+:is(.kyt-nav-item, .kyt-foot)[open] > .kyt-nav-children { grid-template-rows: var(--ytd-guide-collapse-section-rows, 1fr); }
 :is(.kyt-nav-item, .kyt-foot)[open] > .kyt-nav-children > .kyt-nav-list {
   visibility: visible;
-  transition-delay: 0s;
+  transition: opacity var(--ytd-guide-collapse-label-transition, 0s);
 }
 .kyt-nav-arrow .kyt-icon { transition: transform 200ms ease; } /* compositor-only */
 .kyt-nav-item[open] .kyt-nav-arrow .kyt-icon { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) {
-  .kyt-nav-children, .kyt-nav-arrow .kyt-icon { transition: none; }
+  .kyt-nav-children, .kyt-nav-arrow .kyt-icon, .kyt-nav-link, .kyt-nav-arrow, .kyt-mini-link,
+  .kyt-nav-title, .kyt-nav-divider, .kyt-foot, .kyt-nav-main .kyt-nav-group::before { transition: none; }
 }
 .kyt-nav-avatar {
   flex: none;
@@ -191,17 +236,12 @@ html[kyt-sidebar] .kyt-mini ~ #items { display: none !important; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 0 4px;
 }
+/* Same spacing as .kyt-nav-group, so icons don't jump when the sidebar collapses. */
 .kyt-mini-group {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  width: 100%;
+  width: 48px;
   padding: 12px 0;
 }
-.kyt-mini-group + .kyt-mini-group { border-top: 1px solid var(--kyt-divider); }
 .kyt-mini .kyt-nav-item { display: contents; }
 .kyt-mini-link {
   justify-content: center;
