@@ -185,7 +185,8 @@ html[kyt-sidebar-hide-courses] .kyt-nav-item[data-icon^='COURSE'] {
 .kyt-foot[open] > .kyt-foot-toggle { color: var(--kyt-accent); }
 
 /* Every collapsed row is the same box, so icons share one center line. */
-html[kyt-sidebar] .kyt-mini ~ #items { display: none; }
+/* !important: YouTube's [no-labels] #items rule has the same specificity, so stylesheet order would decide. */
+html[kyt-sidebar] .kyt-mini ~ #items { display: none !important; }
 .kyt-mini {
   display: flex;
   flex-direction: column;
