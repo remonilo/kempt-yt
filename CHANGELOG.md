@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.3.0](https://github.com/remonilo/kempt-yt/compare/v1.2.1...v1.3.0) (2026-12-23)
+
+
+### Features
+
+* **sidebar:** YouTube's hover light and collapse animation ([750a342](https://github.com/remonilo/kempt-yt/commit/750a342ee3ae4c22bb6dbf8c1e40716366b0996f))
+
+
+### Bug Fixes
+
+* **sidebar:** duplicate icons in the collapsed sidebar ([e20bf62](https://github.com/remonilo/kempt-yt/commit/e20bf623e3ce33ca34e33a8ca14f00325a06313e))
+
 ## [1.2.1](https://github.com/remonilo/kempt-yt/compare/v1.2.0...v1.2.1) (2026-12-22)
 
 
