@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.4.0](https://github.com/remonilo/kempt-yt/compare/v1.3.0...v1.4.0) (2026-12-24)
+
+
+### Features
+
+* **accent:** color the arrow-key seek pill ([4d69e7a](https://github.com/remonilo/kempt-yt/commit/4d69e7afdb50289e97e695c0c607b3065cd4e33d))
+
+
+### Bug Fixes
+
+* **accent:** readable text and icons on a light accent ([5788115](https://github.com/remonilo/kempt-yt/commit/5788115d960dc40281e4a5e782bc9cc803ff616b))
+
 ## [1.3.0](https://github.com/remonilo/kempt-yt/compare/v1.2.1...v1.3.0) (2026-12-23)
 
 
