@@ -3,6 +3,11 @@ html[kyt-accent] .ytp-swatch-background-color,
 html[kyt-accent] .ytp-play-progress {
   background: var(--kyt-accent) !important;
 }
+/* The +5 / -5 pill the scrubber grows into on an arrow-key seek (YouTube paints a red to pink gradient). */
+html[kyt-accent] .ytp-unified-seek-wrapper {
+  background: var(--kyt-accent);
+  color: oklch(from var(--kyt-accent) clamp(0, (0.68 - l) * 1000, 1) 0 0); /* black on light accents, else white */
+}
 html[kyt-accent] .ytSpecIconBadgeShapeBadge {
   background-color: var(--kyt-accent) !important;
 }

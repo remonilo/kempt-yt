@@ -117,7 +117,12 @@ html[kyt-progress-bar-style="wave"] .ytp-scrubber-button {
 html[kyt-progress-bar-style]:not([kyt-progress-bar-style="wave"]) {
   --kyt-track: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4H24' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E");
 }
-html[kyt-progress-bar-style]:not([kyt-progress-bar-style="wave"]) .ytp-scrubber-button { opacity: 0 !important; }
+html[kyt-progress-bar-style]:not([kyt-progress-bar-style="wave"]) .html5-video-player:not(.ytp-unified-seek-active) .ytp-scrubber-button { opacity: 0 !important; }
+/* An arrow-key seek grows the button into a +5 / -5 pill (a child of it): show the pill, not the button's dot, and
+   fade our head out until the pill shrinks back. */
+html[kyt-progress-bar-style]:not([kyt-progress-bar-style="wave"]) .ytp-unified-seek-active .ytp-scrubber-button { background: transparent !important; }
+html[kyt-progress-bar-style]:not([kyt-progress-bar-style="wave"]) .ytp-unified-seek-active:not(.ytp-unified-seek-shrinking) .ytp-scrubber-container::before,
+html[kyt-progress-bar-style]:not([kyt-progress-bar-style="wave"]) .ytp-unified-seek-active:not(.ytp-unified-seek-shrinking) .ytp-scrubber-container::after { opacity: 0; }
 /* The straight track only runs ahead of the head: one gradient on .kyt-wave, buffered from --kyt-p to --kyt-l, then
    track. The wave layers stay attached but hidden: removing their animation would restart it, and a switch back to
    Wave would draw SponsorBlock pieces out of phase with the played wave. */
@@ -143,6 +148,7 @@ html[kyt-progress-bar-style]:not([kyt-progress-bar-style="wave"]) .ytp-scrubber-
   content: '';
   position: absolute;
   pointer-events: none;
+  transition: opacity 0.1s; /* YouTube's pill morph time */
 }
 /* Head animations follow the drift rule: attached always, running only while playing with the controls showing. */
 html[kyt-progress-bar-drift] .ytp-scrubber-container::before,
