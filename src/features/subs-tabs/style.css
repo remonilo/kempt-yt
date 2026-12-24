@@ -208,7 +208,7 @@ html[kyt-subs-tabs] ytd-rich-grid-renderer[kyt-subs-tab]:not([kyt-subs-tab="vide
   &[data-on="false"] {
     padding: 0 16px;
     background: var(--kyt-accent);
-    color: oklch(from var(--kyt-accent) clamp(0, (0.68 - l) * 1000, 1) 0 0);
+    color: var(--kyt-on-accent);
     &:hover {
       filter: brightness(1.12);
     }

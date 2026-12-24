@@ -6,12 +6,18 @@ html[kyt-accent] .ytp-play-progress {
 /* The +5 / -5 pill the scrubber grows into on an arrow-key seek (YouTube paints a red to pink gradient). */
 html[kyt-accent] .ytp-unified-seek-wrapper {
   background: var(--kyt-accent);
-  color: oklch(from var(--kyt-accent) clamp(0, (0.68 - l) * 1000, 1) 0 0); /* black on light accents, else white */
 }
 html[kyt-accent] .ytSpecIconBadgeShapeBadge {
   background-color: var(--kyt-accent) !important;
 }
+html[kyt-accent] .ytp-unified-seek-wrapper,
+html[kyt-accent] .ytSpecIconBadgeShapeBadge {
+  color: var(--kyt-on-accent) !important;
+}
 /* Topbar and guide-drawer YouTube logo: first path of the first group is the red rounded rectangle. */
 html[kyt-accent] ytd-topbar-logo-renderer #logo-icon svg > g:first-child > path:first-child {
   fill: var(--kyt-accent);
+}
+html[kyt-accent] ytd-topbar-logo-renderer #logo-icon svg > g:first-child > path:nth-child(2) {
+  fill: var(--kyt-on-accent); /* the play triangle */
 }

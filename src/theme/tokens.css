@@ -5,6 +5,8 @@ html {
   /* Chips, dropdown chips, grid/list chips and the toolbar search pill: YouTube's own chip height. */
   --kyt-chip-h: 32px;
   --kyt-accent: #cb274a;
+  /* Text and glyphs on an accent fill: black on light accents, white on dark. OKLCH lightness 0.68 is the switch point. */
+  --kyt-on-accent: oklch(from var(--kyt-accent) clamp(0, (0.68 - l) * 1000, 1) 0 0);
   /* Figma's selected sidebar row is #ffaabb @ 14% over #111 = #322629. We derive the pink from the accent
      (default ≈ #eaa9b7) so a custom accent re-tints everything; translucent, so it works on any background. */
   --kyt-tint: color-mix(in srgb, var(--kyt-accent) 40%, #fff);

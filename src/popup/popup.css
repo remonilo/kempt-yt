@@ -122,7 +122,8 @@ button { cursor: pointer; }
   transition: transform 200ms var(--kp-ease), opacity 150ms;
 }
 .kp-switch:checked { background: var(--kp-accent); }
-.kp-switch:checked::after { transform: translateX(16px); opacity: 1; }
+/* Dark knob on light accents, same rule as --kyt-on-accent (src/theme/tokens.css). */
+.kp-switch:checked::after { transform: translateX(16px); opacity: 1; background: oklch(from var(--kp-accent) clamp(0, (0.68 - l) * 1000, 1) 0 0); }
 
 .kp-chevron { display: grid; place-items: center; width: 28px; height: 28px; margin: 0 -4px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--kp-muted); }
 .kp-chevron:hover, .kp-dot:hover { background-color: var(--kp-hover); }

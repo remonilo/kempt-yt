@@ -368,7 +368,7 @@ html[kyt-playlists] ytd-browse[page-subtype="playlist"] ytd-playlist-byline-rend
     display: block;
     width: 100%;
     height: 100%;
-    background-color: #fff;
+    background-color: var(--kyt-on-accent);
     mask: var(--kyt-pl-check) center / 16px no-repeat;
     transform: scale(0);
     transition: transform 150ms cubic-bezier(0.2, 0, 0, 1);

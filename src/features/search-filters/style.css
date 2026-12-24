@@ -151,7 +151,7 @@ html[kyt-search-filters] .kyt-range-years {
     }
     &[data-edge="from"] {
       background: var(--kyt-accent);
-      color: #fff;
+      color: var(--kyt-on-accent);
     }
     &[data-edge="to"] {
       background: var(--kyt-tint);
